@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+<h2>Lista de Estudiantes</h2>
+<a href="{{ url_for('nuevo_estudiante') }}" class="btn btn-success mb-2">➕ Nuevo Estudiante</a>
+
+<table class="table table-stiped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Fecha Nac</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for estudiante in estudiantes %}
+        <tr>
+            <td>{{ estudiante.id }}</td>
+            <td>{{ estudiante.nombre }}</td>
+            <td>{{ estudiante.apellidos }}</td>
+            <td>{{ estudiante.fecha_nacimiento }}</td>
+            <td>
+                <!-- Botón Editar -->
+                <a href="{{ url_for('editar_estudiante', id=estudiante.id) }}" 
+                class="btn btn-warning">✏️ Editar</a>
+                
+                <!-- Botón Eliminar (con confirmación JS) -->
+                <a href="{{ url_for('eliminar_estudiante', id=estudiante.id) }}" 
+                class="btn btn-sm btn-danger"
+                onclick="return confirm('¿Estás seguro de eliminar a {{ estudiante.nombre }}?')">
+                🗑️ Eliminar
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+{% endblock %}
